@@ -50,7 +50,7 @@ If there is a plugin for the measurement it will be used, else the script will a
                 positional.append(settings.pop("short"))
 
             if "help" in settings.keys():
-                settings["help"] = " - (default: %(default)s)".format(settings["help"])
+                settings["help"] = f"{settings['help']} (default: %(default)s)"
             
             # Add the field with the settings
             groups_settings.add_argument(*positional, **settings)
@@ -79,4 +79,3 @@ If there is a plugin for the measurement it will be used, else the script will a
 
     # Call the anomaly detection
     detect_anomalies(**settings)
-
